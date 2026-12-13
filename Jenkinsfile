@@ -26,7 +26,7 @@ pipeline {
 
         stage('Maven Build') {
             steps {
-                sh 'mvn clear package -DskipTests'
+                sh 'mvn clean package -DskipTests'
             }
         }
 
@@ -35,7 +35,7 @@ pipeline {
                 sh 'cp target/demo-0.0.1-SNAPSHIT.jar {JAR_FILE_NAME}'
             }
         }
-        
+
     }
 }
     
