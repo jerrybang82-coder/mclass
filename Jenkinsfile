@@ -15,6 +15,7 @@ pipeline {
 
         REMOTE_DIR = "/home/ec2-user/deploy"
         SSH_CREDENTIALS_ID = "ee76c51e-4f68-4fa2-aa47-d3b545a5a34f"
+        SECRET_FILE_ID = "a15e187a-091f-4aba-8ad6-70952f99b110"
     }
 
      stages {
@@ -50,6 +51,27 @@ pipeline {
                 }
             }
         }
+
+        stage('Inject Spring Config (Secret File)') {
+
+    steps {
+
+        withCredentials([
+            file(
+                credentialsId: env.SECRET_FILE_ID,
+                variable: 'SPRING_CONFIG_FILE'
+            )
+        ]) {
+
+            sh """
+                echo "[INFO] Using secret file: \$SPRING_CONFIG_FILE"
+                install -m 600 \$SPRING_CONFIG_FILE ./application-prod.properties
+            """
+        }
+
+    }
+
+}
 
         stage('Remote Docker Build & Deploy') {
             steps {
