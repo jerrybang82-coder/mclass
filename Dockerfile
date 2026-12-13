@@ -7,4 +7,4 @@ COPY app.jar app.jar
 # 실행 포트 지정
 EXPOSE 8081
 #컨테이너 실행 시 JAR 실행 
-ENTRYPOINT ["java", "jar", "app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
