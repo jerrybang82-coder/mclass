@@ -23,6 +23,19 @@ pipeline {
                 checkout scm
             }
         }
+
+        stage('Maven Build') {
+            steps {
+                sh 'mvn clear package -DskipTests'
+            }
+        }
+
+        stage('Prepare Jar') {
+            steps {
+                sh 'cp target/demo-0.0.1-SNAPSHIT.jar {JAR_FILE_NAME}'
+            }
+        }
+        
     }
 }
     
