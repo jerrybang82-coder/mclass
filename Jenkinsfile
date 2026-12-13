@@ -17,21 +17,24 @@ pipeline {
         SSH_CREDENTIALS_ID = "ee76c51e-4f68-4fa2-aa47-d3b545a5a34f"
     }
 
-    stages {
+     stages {
         stage('Git Checkout') {
             steps {
+                // Jenkins가 연결된 Git 저장소에서 최신 코드 체크아웃
                 checkout scm
             }
         }
 
         stage('Maven Build') {
             steps {
+                // 테스트는 건너뛰고 Maven 빌드
                 sh 'mvn clean package -DskipTests'
             }
         }
 
         stage('Prepare Jar') {
             steps {
+                // 빌드 결과물을 app.jar라는 고정 이름으로 복사
                 sh 'cp target/demo-0.0.1-SNAPSHOT.jar ${JAR_FILE_NAME}'
             }
         }
@@ -47,6 +50,7 @@ pipeline {
                 }
             }
         }
+
         stage('Remote Docker Build & Deploy') {
             steps {
                 sshagent (credentials: [env.SSH_CREDENTIALS_ID]) {
@@ -58,6 +62,8 @@ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ${REMOTE_USER}@$
     docker run -d --name ${CONTAINER_NAME} -p ${PORT}:${PORT} ${DOCKER_IMAGE}
 ENDSSH
 """
+                }
+            }
+        }
     }
-}
 }
