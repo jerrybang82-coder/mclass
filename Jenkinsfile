@@ -4,7 +4,18 @@ pipeline {
     tools {
         maven 'maven 3.9.12'
     }
-    environment {}
+    environment {
+        DOCKER_IMAGE = "demo-app"
+        CONTAINER_NAME = "springboot-container"
+        JAR_FILE_NAME = "app.jar"
+        PORT = "8081"
+
+        REMOTE_USER = "ec2-user"
+        REMOTE_HOST = "13.54.15.203"
+
+        REMOTE_DIR = "/home/ec2-user/deploy"
+        SSH_CREDENTIANLS_ID = "ee76c51e-4f68-4fa2-aa47-d3b545a5a34f"
+    }
 
     stages {
         stages('Git Checkout') {
