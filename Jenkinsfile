@@ -20,7 +20,7 @@ pipeline {
     stages {
         stages('Git Checkout') {
             steps {
-                Checkout scm
+                checkout scm
             }
         }
     }
